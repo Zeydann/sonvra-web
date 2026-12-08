@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sonvra is an open-source Android music player built with Material 3 Expressive. Local audio, Subsonic servers, and YouTube Music with no ads or tracking.">
+  <meta name="theme-color" content="#0B0C11">
+  <title>Sonvra — Material 3 Expressive Music Player</title>
+  <link rel="icon" type="image/svg+xml" href="assets/sonvra-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('sonvra-theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="Sonvra home">
+        <img
+          class="brand-icon"
+          src="assets/sonvra-icon-dark.svg"
+          data-light-src="assets/sonvra-icon.svg"
+          data-dark-src="assets/sonvra-icon-dark.svg"
+          alt="Sonvra logo"
+          width="36"
+          height="36"
+        >
+        <span class="brand-name">Sonvra</span>
+      </a>
+
+      <nav class="topbar-actions" aria-label="Primary links">
+        <a
+          class="nav-link"
+          href="https://github.com/Zeydann/sonvra"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Switch color theme"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1ZM4.22 5.64a1 1 0 0 1 1.42-1.42l1.41 1.42a1 1 0 1 1-1.41 1.41L4.22 5.64Zm12.73 12.72a1 1 0 0 1 1.41-1.41l1.42 1.41a1 1 0 1 1-1.42 1.42l-1.41-1.42ZM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm16 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1ZM5.64 19.78a1 1 0 0 1-1.42-1.42l1.42-1.41a1 1 0 0 1 1.41 1.41l-1.41 1.42ZM18.36 7.05a1 1 0 0 1-1.41-1.41l1.41-1.42a1 1 0 1 1 1.42 1.42l-1.42 1.41Z"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="currentColor" d="M20.74 14.07A9 9 0 0 1 9.93 3.26a1 1 0 0 0-1.2-1.22A10 10 0 1 0 21.96 15.27a1 1 0 0 0-1.22-1.2Z"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-mark">
+        <img
+          class="hero-logo"
+          src="assets/sonvra-icon-dark.svg"
+          data-light-src="assets/sonvra-icon.svg"
+          data-dark-src="assets/sonvra-icon-dark.svg"
+          alt="Sonvra app icon"
+          width="88"
+          height="88"
+          fetchpriority="high"
+        >
+      </div>
+
+      <div class="hero-copy">
+        <h1>Sonvra</h1>
+        <p class="hero-desc">
+          Open-source Android music player crafted with Material 3 Expressive.
+          Plays local audio, Subsonic servers, and YouTube Music — no ads, no tracking.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/Zeydann/sonvra/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l2.8-2.8a1 1 0 1 1 1.4 1.42l-4.5 4.5a1 1 0 0 1-1.4 0l-4.5-4.5a1 1 0 0 1 1.4-1.42l2.8 2.8V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/>
+            </svg>
+            <span>Download APK</span>
+          </a>
+
+          <a
+            class="btn btn-tonal"
+            href="https://github.com/Zeydann/sonvra"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.36 1.12 2.94.85.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
+            </svg>
+            <span>GitHub Repo</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave-divider container" aria-hidden="true">
+      <svg viewBox="0 0 360 16" fill="none" preserveAspectRatio="none">
+        <path d="M2 8C14 2 26 2 38 8C50 14 62 14 74 8C86 2 98 2 110 8C122 14 134 14 146 8C158 2 170 2 182 8C194 14 206 14 218 8C230 2 242 2 254 8C266 14 278 14 290 8C302 2 314 2 326 8C338 14 350 14 358 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <section class="gallery-section" aria-labelledby="gallery-heading">
+      <div class="container gallery-header">
+        <div>
+          <h2 id="gallery-heading">Screenshots</h2>
+          <p class="gallery-status" id="gallery-status" aria-live="polite">1 / 10 — Home</p>
+        </div>
+
+        <div class="carousel-controls">
+          <button
+            type="button"
+            class="nav-circle"
+            id="prev-btn"
+            aria-label="Previous screenshot"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="nav-circle"
+            id="next-btn"
+            aria-label="Next screenshot"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path fill="currentColor" d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="carousel-track"
+        id="carousel-track"
+        role="region"
+        aria-label="Sonvra app screenshots"
+        tabindex="0"
+      >
+        <figure class="slide" data-label="Home">
+          <button type="button" class="phone-frame" aria-label="Open Home screenshot">
+            <img src="assets/screenshots/01-home.jpg" alt="Sonvra Home screen with featured track, recently played, and song mixes" width="1152" height="2560" fetchpriority="high">
+          </button>
+          <figcaption>Home</figcaption>
+        </figure>
+
+        <figure class="slide" data-label="Now Playing">
+          <button type="button" class="phone-frame" aria-label="Open Now Playing screenshot">
+            <img src="assets/screenshots/02-now-playing.jpg" alt="Sonvra Now Playing screen with wavy seek bar and playback controls" width="1152" height="2560">
+          </button>
+          <figcaption>Now Playing</figcaption>
+        </figure>
+
+        <figure class="slide" data-label="Synced Lyrics">
+          <button type="button" class="phone-frame" aria-label="Open Synced Lyrics screenshot">
+            <img src="assets/screenshots/03-lyrics.jpg" alt="Sonvra synced lyrics view with live highlighted line" width="1152" height="2560">
+          </button>
+          <figcaption>Synced Lyrics</figcaption>
+        </figure>
+
+        <figure class="slide" data-label="Stats for Nerds">
+          <button type="button" class="phone-frame" aria-label="Open Stats for Nerds screenshot">
+            <img src="assets/screenshots/04-stats.jpg" alt="Sonvra Stats for Nerds sheet showing codec, sample rate, and source" width="1152" height="2560" loading="lazy">
+          </button>
+          <figcaption>Stats for Nerds</figcaption>
+        </figure>
+
+        <figure class="slide" data-label="Playlist">
+          <button type="button" class="phone-frame" aria-label="Open Playlist screenshot">
+            <img src="assets/screenshots/05-playlist.jpg" alt="Sonvra playlist screen with album art collage and track list" width="1152" height="2560" loading="lazy">
+          </button>
+          <figcaption>Playlist</figcaption>
+        </figure>
+
+        <figure class="slide" data-label="Library">
+          <button type="button" class="phone-frame" aria-label="Open Library screenshot">
+            <img src="assets/screenshots/06-library.jpg" alt="Sonvra library and YouTube Music playlist import view" width="1152" height="2560" loading="lazy">
+          </button>
+          <figcaption>Library</figcaption>
+        </figure>
+
+        <figure class="slide" data-label="Search">
+          <button type="button" class="phone-frame" aria-label="Open Search screenshot">
+            <img src="assets/screenshots/07-search.jpg" alt="Sonvra search results filtered by songs, albums, artists, and playlists" width="1152" height="2560" loading="lazy">
+          </button>
+          <figcaption>Search</figcaption>
+        </figure>
+
+        <figure class="slide" data-label="Settings">
+          <button type="button" class="phone-frame" aria-label="Open Settings screenshot">
+            <img src="assets/screenshots/08-settings.jpg" alt="Sonvra settings showing Dynamic color, Pure black, and playback quality" width="1152" height="2560" loading="lazy">
+          </button>
+          <figcaption>Settings</figcaption>
+        </figure>
+
+        <figure class="slide" data-label="Audio Quality">
+          <button type="button" class="phone-frame" aria-label="Open Audio Quality screenshot">
+            <img src="assets/screenshots/09-quality.jpg" alt="Sonvra per-connection playback quality picker with Lossless option" width="1152" height="2560" loading="lazy">
+          </button>
+          <figcaption>Audio Quality</figcaption>
+        </figure>
+
+        <figure class="slide" data-label="Updates & About">
+          <button type="button" class="phone-frame" aria-label="Open Updates and About screenshot">
+            <img src="assets/screenshots/10-about.jpg" alt="Sonvra update checker and GPL-3.0 license information" width="1152" height="2560" loading="lazy">
+          </button>
+          <figcaption>Updates &amp; About</figcaption>
+        </figure>
+      </div>
+
+      <div class="container">
+        <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Choose screenshot"></div>
+      </div>
+    </section>
+
+    <section class="highlights container" aria-label="Key details">
+      <div class="segmented-list">
+        <div class="segmented-item">
+          <h3>Multi-source playback</h3>
+          <p>Local library, Subsonic / OpenSubsonic servers, and YouTube Music in isolated modules.</p>
+        </div>
+        <div class="segmented-item">
+          <h3>Synced lyrics &amp; quality control</h3>
+          <p>LRCLIB and KuGou lyrics cached on device, with separate Wi-Fi, mobile, and download quality.</p>
+        </div>
+        <div class="segmented-item">
+          <h3>Private &amp; open source</h3>
+          <p>No ads, analytics, or tracking SDKs. Built with Kotlin and Jetpack Compose under GPL-3.0.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-meta">Sonvra &middot; GPL-3.0-or-later</span>
+      <div class="footer-links">
+        <a href="https://github.com/Zeydann/sonvra" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Zeydann/sonvra/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
+    <div class="lightbox-bar">
+      <span class="lightbox-caption" id="lightbox-caption"></span>
+      <button type="button" class="nav-circle" id="lightbox-close" aria-label="Close preview">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path fill="currentColor" d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 1 0 5.7 7.11L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4Z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button type="button" class="nav-circle lightbox-nav" id="lightbox-prev" aria-label="Previous screenshot">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+        </svg>
+      </button>
+      <img id="lightbox-img" src="" alt="" width="1152" height="2560">
+      <button type="button" class="nav-circle lightbox-nav" id="lightbox-next" aria-label="Next screenshot">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path fill="currentColor" d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
